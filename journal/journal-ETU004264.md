@@ -25,7 +25,7 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | ca renvoie `Bungalow indisponible sur cette période.`
 5|13h30|2|Mise en place du R5|`bee7712`| |
 6|13h40|2|Mise en place du R6|`0c618e3`| |
-7|13h54|2| Mise en place de R7| 
+7|13h54|2| Mise en place de R7| `31ff826`| Cas 2 : arrivée le 2027-07-15, départ le 2027-07-17, 2 nuits, haute saison (été), attendu : refusé (min 3)|pas de remarque
 
 
 ## Relectures croisées

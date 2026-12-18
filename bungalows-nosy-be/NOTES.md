@@ -1,6 +1,6 @@
 # Notes du binôme
 
-**Binôme :** Prénom NOM (A) et Prénom NOM (B)
+**Binôme :** RAZAFIMAHEFA Mihamintsoa Iraka (A) et RASOLOFOMANANTSOA Sariakamanjaka Omega (B)
 **Groupe / classe :**
 
 ## Répartition du travail

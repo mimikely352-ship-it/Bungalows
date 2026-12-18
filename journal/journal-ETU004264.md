@@ -1,8 +1,8 @@
 # Journal de bord individuel
 
-**Nom et prénom :** NOM Prénom
-**Numéro étudiant :** ETU0000
-**Binôme avec :** NOM Prénom (ETU0000)
+**Nom et prénom :** RAZAFIMAHEFA Mihamintsoa Iraka
+**Numéro étudiant :** ETU004264
+**Binôme avec :** RASOLOFOMANANTSOA Sariakamanjaka Omega (ETU004067)
 
 ## Mode d'emploi
 

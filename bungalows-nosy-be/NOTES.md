@@ -36,7 +36,9 @@ Classes créées dans `src/` et rôle de chacune (une ligne par classe).
 
 | N° | Exigence | Cas limite | Décision prise | Comment vérifié |
 |---|---|---|---|---|
-| 1 | | | | |
+| 1 | R6| Arrondi du prix de la nuit en ariary sans flottants| Calcul entier intdiv($prixBase * $saison * $weekend + 5000, 10000)| Comparaison jeudi / vendredi / samedi en basse et haute saison|
+2| R5|Chevauchement annuel 12-15 → 01-05 (haute saison 150 %)|Plages MM-JJ explicites dans config/tarifs.php (12-15..12-31 + 01-01..01-05)| Contrôle sur 2027-12-31, 2027-01-01 et 2027-01-05
+3|R1| depart <= arrivee ou écart nul|Rejet en amont ([] dans Dates::nuits, refus Validateur) | Requête POST /devis avec dates inversées ou identiques
 
 | N° | Exigence | Cas limite | Décision prise | Comment vérifié |
 |---|---|---|---|---|

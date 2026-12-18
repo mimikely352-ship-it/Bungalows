@@ -27,7 +27,10 @@ Classes créées dans `src/` et rôle de chacune (une ligne par classe).
 - `src/Remises.php` : nombre de nuits d'un séjour, remise de longue durée (R8), nombre de séjours terminés et remise de fidélité (R9), choix de la plus forte remise et montant arrondi en entiers (R10).
 - `src/Taxe.php` : taxe de séjour, 2 000 Ar par adulte et par nuit sur les 7 premières nuits (R11).
 - `src/Acompte.php` : acompte de 30 % du net arrondi au millier supérieur, ou net entier si l'arrivée est dans moins de 7 jours (R12).
- 
+- `src/Devis.php` : assemble les classes ci-dessus pour produire le devis complet (nuits, sous-total, remise, net, taxe, total, acompte, détail) et les lignes affichées (R5 à R12).
+- `src/Reservation.php` : enregistrement d'une réservation (R15). Refait tous les contrôles, puis dans **une seule transaction** `BEGIN IMMEDIATE` vérifie la disponibilité, calcule le devis et insère la réservation (l'acompte est la somme versée). Un bloc `finally` fait `ROLLBACK` dans tous les cas où le `COMMIT` n'a pas eu lieu. Si le verrou est déjà pris par un autre client, la demande est refusée avec un message clair.
+- `public/index.php` : routes courtes (`POST /devis`, `POST /reserver`) qui lisent le formulaire, appellent les classes de `src/` et affichent le résultat. Aucune règle de gestion n'y est écrite.
+- `concurrence.php` : script de preuve de R15 avec deux connexions sur le même fichier SQLite. Il montre la double réservation sans verrou, puis le refus du second client avec `BEGIN IMMEDIATE`.
 
 
 

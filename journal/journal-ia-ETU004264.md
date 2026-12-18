@@ -1,8 +1,8 @@
 # Journal d'usage de l'IA individuel
 
-**Nom et prénom :** NOM Prénom
-**Numéro étudiant :** ETU0000
-**Binôme avec :** NOM Prénom (ETU0000)
+**Nom et prénom :** RAZAFIMAHEFA Mihamintsoa Iraka
+**Numéro étudiant :** ETU004264
+**Binôme avec :** RASOLOFOMANANTSOA Sariakamanjaka Omega (ETU004067)
 
 ## Règle
 
@@ -19,14 +19,14 @@ Copiez ce modèle sous le nom `journal-ia-ETU` suivi de **votre** numéro, par e
 | N° | Heure | Outil et modèle | Demande (résumé en une phrase) | Réponse : gardée, modifiée ou rejetée | Vos modifications | Vérification faite (jeu d'essai, relecture) | Hash du commit |
 |---|---|---|---|---|---|---|---|
 | 0 | *(exemple)* 11h10 | Assistant X, modèle Y | Condition de chevauchement de deux périodes | Modifiée | `<=` remplacé par `<` après le tableau à la main | Tableau de l'énoncé : 4 cas sur 4 | `a1b2c3d` |
-| 1 | | | | | | | |
-| 2 | | | | | | | |
-| 3 | | | | | | | |
+| 1 |11h44|Gemini |Condition a implementer pour la R1 |garde| | Avec dateDuJour = 2026-12-18, validerR1('2027-02-30', '2027-03-04', '2026-12-18') doit renvoyer une erreur (le 30 février n'existe pas).| `f59856e`|
+| 2 |12h06 |Gemini |Exemple de jeu d'essais pour le R3 |garde| |teste Vanille (4 places) avec 2 adultes et 5 enfants : validerR3(2, 5, 4) doit renvoyer une erreur (2 + 3 = 5 places pour 4) | `3220846`|
+| 3 |12h10 |Gemini |Exemple de jeu d'essais pour le R4 |garde | |validerR4(2, 31) doit renvoyer une erreur (plus de 30 nuits)| `b9b0b2e`|
 
 ## Bilan personnel (trois à cinq lignes)
 
 1. Un cas où l'IA s'est trompée, et comment vous l'avez repéré :
-2. Une chose comprise grâce à elle :
+2. Une chose comprise grâce à elle : l'utilisation du namespace Bungalows, je ne savais pas qu'on importait ca 
 3. Une règle (R1 à R15) que vous savez maintenant expliquer sans elle :
 
 ## Déclaration

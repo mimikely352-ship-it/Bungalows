@@ -157,4 +157,73 @@ Flight::route('POST /reserver', function () {
     ]);
 });
 
+/** Pénalité d'annulation en % (R13). En haute saison, les seuils de jours sont doublés (R14). */
+function pourcentageAnnulation(int $joursAvant, bool $hauteSaison): int
+{
+    $facteur = $hauteSaison ? 2 : 1;
+    foreach ([[14, 0], [7, 30], [2, 70]] as [$seuil, $pourcentage]) {
+        if ($joursAvant >= $seuil * $facteur) {
+            return $pourcentage;
+        }
+    }
+    return 100;
+}
+
+Flight::route('POST /annuler/@id', function ($id) {
+    $id = (int) $id;
+    $jour = jourDuFormulaire();   // la « date du jour » du formulaire est la date d'annulation
+    $refus = fn (string $texte) => page(['message' => ['type' => 'erreur', 'texte' => 'Annulation refusée : ' . $texte]]);
+
+    if (!ValidateurDemande::estDate($jour)) {
+        $refus('date d\'annulation invalide.');
+        return;
+    }
+
+    $db = Base::ouvrir();
+    $db->exec('BEGIN IMMEDIATE');   // verrou dès le début : pas de double annulation simultanée
+    $valide = false;
+    try {
+        $st = $db->prepare('SELECT * FROM reservation WHERE id = :id');
+        $st->execute([':id' => $id]);
+        $r = $st->fetch();
+
+        if (!$r) {
+            $refus('réservation inconnue.');
+            return;
+        }
+        if ($r['statut'] === 'ANNULEE') {
+            $refus('réservation déjà annulée.');
+            return;
+        }
+        if ($jour >= $r['depart']) {
+            $refus('séjour terminé.');
+            return;
+        }
+
+        $joursAvant = Dates::ecartJours($jour, $r['arrivee']);
+        $hauteSaison = TarifNuits::aHauteSaison([$r['arrivee']]);   // R14 : seule la nuit d'arrivée compte
+        $pourcentage = pourcentageAnnulation($joursAvant, $hauteSaison);
+
+        $penalite = intdiv((int) $r['net'] * $pourcentage + 50, 100);   // arrondi à l'ariary, 0,5 vers le haut
+        $remboursement = max(0, (int) $r['verse'] - $penalite);
+        $resteDu = max(0, $penalite - (int) $r['verse']);
+
+        $up = $db->prepare("UPDATE reservation
+                               SET statut = 'ANNULEE', penalite = :p, remboursement = :r, annulee_le = :j
+                             WHERE id = :id");
+        $up->execute([':p' => $penalite, ':r' => $remboursement, ':j' => $jour, ':id' => $id]);
+
+        $db->exec('COMMIT');
+        $valide = true;
+    } finally {
+        if (!$valide) {
+            $db->exec('ROLLBACK');
+        }
+    }
+
+    $ar = fn (int $n): string => number_format($n, 0, ',', ' ') . ' Ar';
+    page(['message' => ['type' => 'ok', 'texte' => "Réservation n° $id annulée ($pourcentage %). Pénalité : " . $ar($penalite)
+        . ', remboursement : ' . $ar($remboursement) . ', reste dû : ' . $ar($resteDu) . '.']]);
+});
+
 Flight::start();

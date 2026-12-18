@@ -30,7 +30,7 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 
 | Niveau | Hash relu | Remarque faite à l'autre | Suite donnée (hash) |
 |---|---|---|---|
-| 1 | | | |
+| 1 | 01c008c| Elle a oublie d'importer le namespace Bungalows| b8dabab|
 | 2 | | | |
 | 3 | | | |
 

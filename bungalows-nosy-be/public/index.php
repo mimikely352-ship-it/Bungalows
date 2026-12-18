@@ -5,6 +5,10 @@ declare(strict_types=1);
 require __DIR__ . '/../vendor/autoload.php';
 
 use Bungalows\Base;
+use Bungalows\Dates;
+use Bungalows\Disponibilite;
+use Bungalows\ValidateurDemande;
+
 
 Flight::set('flight.views.path', __DIR__ . '/../app/views');
 
@@ -57,4 +61,63 @@ Flight::route('GET /', fn () => page());
 //   POST /reserver       enregistre la réservation
 //   POST /annuler/@id    annule une réservation
 
+Flight::route('POST /devis', function () {
+    $saisie = demande();
+    $jour = jourDuFormulaire();
+
+    $erreurs = ValidateurDemande::validerR1($saisie['arrivee'], $saisie['depart'], $jour);
+    if ($erreurs !== []) {
+        page([
+            'saisie' => $saisie,
+            'resultat' => ['erreurs' => $erreurs, 'reservable' => false],
+            'message' => ['type' => 'erreur', 'texte' => 'Demande refusée.'],
+        ]);
+        return;
+    }
+
+    $db = Base::ouvrir();
+    $st = $db->prepare('SELECT * FROM bungalow WHERE id = :id');
+    $st->execute([':id' => $saisie['id_bungalow']]);
+    $bungalow = $st->fetch();
+
+    if (!$bungalow) {
+        page([
+            'saisie' => $saisie,
+            'resultat' => ['erreurs' => ['Bungalow inexistant.'], 'reservable' => false],
+            'message' => ['type' => 'erreur', 'texte' => 'Demande refusée.'],
+        ]);
+        return;
+    }
+
+    $nbNuits = Dates::ecartJours($saisie['arrivee'], $saisie['depart']);
+    $erreurs = array_merge(
+        ValidateurDemande::validerR4($saisie['adultes'], $nbNuits),
+        ValidateurDemande::validerR3($saisie['adultes'], $saisie['enfants'], (int) $bungalow['capacite'])
+    );
+
+    if ($erreurs !== []) {
+        page([
+            'saisie' => $saisie,
+            'resultat' => ['erreurs' => $erreurs, 'reservable' => false],
+            'message' => ['type' => 'erreur', 'texte' => 'Demande refusée.'],
+        ]);
+        return;
+    }
+
+    $dispo = new Disponibilite($db);
+    if (!$dispo->__EstLibre($saisie['id_bungalow'], $saisie['arrivee'], $saisie['depart'])) {
+        page([
+            'saisie' => $saisie,
+            'resultat' => ['erreurs' => ['Bungalow indisponible sur cette période.'], 'reservable' => false],
+            'message' => ['type' => 'erreur', 'texte' => 'Demande refusée.'],
+        ]);
+        return;
+    }
+
+    page([
+        'saisie' => $saisie,
+        'resultat' => ['erreurs' => [], 'reservable' => true],
+        'message' => ['type' => 'ok', 'texte' => 'Demande acceptable.'],
+    ]);
+});
 Flight::start();

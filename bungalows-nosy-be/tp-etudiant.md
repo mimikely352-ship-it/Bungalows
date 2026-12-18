@@ -281,11 +281,11 @@ Autres essais :
 - Séjours terminés (R9) : un séjour annulé ou futur ne compte pas.
 
 **Question 5.** Une arrivée le 14 juillet 2027 (saison moyenne) et une arrivée le 15 juillet 2027 (haute saison), annulées 13 jours avant, ont des pénalités différentes (30 % et 70 %). Pourquoi ?
-
+(DAns NOTES.md)
 **Question 6.** Pourquoi supprimer la ligne (`DELETE`) serait une erreur pour la gérante ? Citez deux informations perdues.
-
+(DAns NOTES.md)
 **Question 7.** Entre « vérifier la disponibilité » et « insérer », deux clients peuvent se croiser. Dessinez la séquence d'événements qui produit une double réservation, puis expliquez en quoi `BEGIN IMMEDIATE` l'empêche.
-
+(DAns NOTES.md)
 ---
 
 # 6. Bonus

@@ -81,6 +81,74 @@ Le jour du départ n'est pas une nuit : le client part le matin, le bungalow est
  
 La taxe ne compte que les 7 premières nuits : 2 adultes × 7 nuits × 2 000 Ar = 28 000 Ar. Les nuits 8 à 14 ne sont pas taxées.
 
+**5. Une arrivée le 14 juillet 2027 (saison moyenne) et une arrivée le 15 juillet 2027 (haute saison), annulées 13 jours avant, ont des pénalités différentes (30 % et 70 %). Pourquoi ?**
+ 
+Ce qui change, c'est la saison de la **nuit d'arrivée**. Le 14 juillet est en saison moyenne (coefficient 120, période du 1er mai au 14 juillet). Le 15 juillet est le premier jour de la haute saison (coefficient 150, du 15 juillet au 15 septembre).
+ 
+D'après R14, en haute saison les seuils de jours sont **doublés**. À 13 jours de l'arrivée :
+ 
+| Arrivée | Saison | Tranche applicable | Pénalité |
+|---|---|---|---|
+| 14 juillet 2027 | hors haute saison | 7 à 13 jours | **30 %** |
+| 15 juillet 2027 | haute saison | 4 à 13 jours | **70 %** |
+ 
+À 13 jours, on est donc dans la tranche « 7 à 13 » hors haute saison, mais dans la tranche « 4 à 13 » en haute saison, car le palier des 30 % y commence à 14 jours.
+ 
+La raison commerciale est celle de Mme Voahangy : en haute saison, elle ne peut plus revendre le bungalow à la dernière minute, donc elle est plus sévère. Une seule journée d'écart sur l'arrivée suffit à changer de régime, car seule la nuit d'arrivée compte, pas le reste du séjour.
+ 
+**6. Pourquoi supprimer la ligne (`DELETE`) serait une erreur pour la gérante ? Citez deux informations perdues.**
+ 
+Un `DELETE` effacerait la réservation de la base, alors que la gérante a besoin de garder une trace de l'annulation. Deux informations seraient perdues :
+ 
+1. **La pénalité et le remboursement** (colonnes `penalite` et `remboursement`) : sans eux, elle ne peut plus justifier ce qu'elle a retenu ou rendu au client, ni calculer le « reste dû » si la pénalité dépasse le versé.
+2. **La date d'annulation** (`annulee_le`) : c'est elle qui détermine le palier de pénalité, donc elle est nécessaire en cas de litige avec le client.
+ 
+On perdrait aussi l'historique du client. Par exemple, la remise de fidélité (R9) compte les séjours passés de ce client, et les statistiques d'occupation et de chiffre d'affaires disparaîtraient avec les lignes supprimées.
+ 
+Avec la suppression logique (statut `ANNULEE`), la ligne reste et ne bloque plus le bungalow, puisque la disponibilité ne regarde que les réservations `CONFIRMEE`.
+ 
+**7. Entre « vérifier la disponibilité » et « insérer », deux clients peuvent se croiser. Dessinez la séquence d'événements qui produit une double réservation, puis expliquez en quoi `BEGIN IMMEDIATE` l'empêche.**
+ 
+*Séquence qui produit la double réservation (sans verrou), pour le même bungalow et les mêmes dates :*
+ 
+```
+Client A                              Client B
+────────                              ────────
+1. Vérifie la disponibilité
+   → "libre"
+                                      2. Vérifie la disponibilité
+                                         → "libre" (A n'a encore rien écrit)
+3. INSERT de sa réservation
+   → enregistrée
+                                      4. INSERT de sa réservation
+                                         → enregistrée aussi
+         ⇒ deux réservations confirmées sur le même séjour
+```
+ 
+Le problème vient de ce que la vérification et l'insertion sont deux opérations séparées. Entre les deux, l'état de la base peut changer, et la réponse « libre » obtenue à l'étape 2 n'est plus vraie à l'étape 4.
+ 
+*Comment `BEGIN IMMEDIATE` l'empêche :*
+ 
+```
+Client A                              Client B
+────────                              ────────
+1. BEGIN IMMEDIATE
+   → prend le verrou d'écriture
+2. Vérifie → "libre"
+                                      3. BEGIN IMMEDIATE
+                                         → refusé : la base est verrouillée
+                                         (B attend ou reçoit "réessayez")
+4. INSERT
+5. COMMIT → verrou libéré
+                                      6. BEGIN IMMEDIATE → accepté
+                                      7. Vérifie → "occupé" (A est enregistré)
+                                         → réservation refusée
+```
+ 
+`BEGIN IMMEDIATE` prend le verrou d'écriture **dès le début** de la transaction, avant même la vérification. Un seul client à la fois peut donc être dans la séquence « vérifier puis insérer ». Le second ne commence sa vérification qu'après le `COMMIT` du premier, et il voit alors le bungalow occupé. Un simple `BEGIN` ne suffirait pas : il ne verrouille qu'au premier `INSERT`, donc après la vérification, et les deux clients pourraient encore tous deux voir « libre ».
+ 
+
+
 ## Bogue le plus instructif
 
 Cinq lignes : le symptôme, la cause, la correction.

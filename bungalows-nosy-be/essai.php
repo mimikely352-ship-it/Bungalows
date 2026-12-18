@@ -5,7 +5,7 @@ namespace Bungalows;
 
 require __DIR__ . '/src/Base.php';
 require __DIR__ . '/src/Dates.php';
-require __DIR__ . '/src/Remise.php';
+require __DIR__ . '/src/Remises.php';
 
 // ---- Doublure TEMPORAIRE de Tarif (le vrai code est celui de A) ----
 // Si A a déjà écrit src/Tarif.php, on le charge à la place.

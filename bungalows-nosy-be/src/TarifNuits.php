@@ -105,22 +105,22 @@ final class TarifNuits
         return [];
     }
 
-    public static function tauxAnnulationR13(string $arrivee, string $dateAnnulation): int
-    {
-        $joursAvant = Dates::ecartJours($dateAnnulation, $arrivee);
-        $hauteArrivee = self::coeffSaison($arrivee) === 150;
+    public static function calculerAnnulation(
+        int $net,
+        int $verse,
+        string $arrivee,
+        string $dateAnnulation
+    ): array {
+        $taux = self::tauxAnnulationR13($arrivee, $dateAnnulation);
+        $penalite = intdiv($net * $taux + 50, 100);
+        $remboursement = max(0, $verse - $penalite);
+        $resteDu = max(0, $penalite - $verse);
 
-        foreach (self::config()['r13']['paliers'] as $palier) {
-            $seuil = (int) $palier['min_jours'];
-            if ($hauteArrivee) {
-                $seuil *= 2;
-            }
-
-            if ($joursAvant >= $seuil) {
-                return (int) ($hauteArrivee ? $palier['haute_pct'] : $palier['normal_pct']);
-            }
-        }
-
-        return 100;
+        return [
+            'taux_pct' => $taux,
+            'penalite' => $penalite,
+            'remboursement' => $remboursement,
+            'reste_du' => $resteDu,
+        ];
     }
 }

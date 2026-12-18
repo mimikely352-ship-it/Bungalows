@@ -14,6 +14,17 @@
 ## Architecture choisie
 
 Classes créées dans `src/` et rôle de chacune (une ligne par classe).
+- src/Dates.php : parsing des dates et generation des etats nuits / ecarts de jours utilisees par les controles de sejour et tarifs.
+
+- src/Validateur.php : validation des entrees, coherence des dates/capacites et regles de refus en amont du devis.
+
+- src/Disponibilite.php : verification des fermetures et chevauchements de reservations sur la periode demandee.
+
+- config/tarifs.php : configuration des regles tarifaires pilotees par config 
+
+- src/TarifNuits.php : coefficients de saison/week-end, calcul entier du prix par nuit, detail des nuits et validation du sejour minimal (R5, R6, R7).
+
+
 
 
 ## Cas limites repérés (au moins 5)

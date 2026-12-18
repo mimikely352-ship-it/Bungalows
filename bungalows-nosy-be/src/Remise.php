@@ -22,4 +22,42 @@ final class Remises
         }
         return 0;
     }
+
+    public static function sejoursTermines(PDO $db, string $email, string $jour): int
+    {
+        $st = $db->prepare(
+            "SELECT COUNT(*) FROM reservation
+             WHERE LOWER(TRIM(email)) = :email
+               AND statut = 'CONFIRMEE'
+               AND depart <= :jour"
+        );
+        $st->execute([':email' => strtolower(trim($email)), ':jour' => $jour]);
+        return (int) $st->fetchColumn();
+    }
+ 
+    public static function contientHauteSaison(string $arrivee, string $depart): bool
+    {
+        foreach (Dates::nuits($arrivee, $depart) as $nuit) {
+            if (Tarif::estHauteSaison($nuit)) {
+                return true;
+            }
+        }
+        return false;
+    }
+ 
+    public static function getRemiseFidelite(PDO $db, string $email, string $arrivee, string $depart, string $jour): int
+    {
+        if (self::contientHauteSaison($arrivee, $depart)) {
+            return 0;
+        }
+ 
+        $termines = self::sejoursTermines($db, $email, $jour);
+        if ($termines >= 5) {
+            return 8;
+        }
+        if ($termines >= 2) {
+            return 5;
+        }
+        return 0;
+    }
 }

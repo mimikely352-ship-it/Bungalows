@@ -19,9 +19,9 @@ Copiez ce modèle sous le nom `journal-ia-ETU` suivi de **votre** numéro, par e
 | N° | Heure | Outil et modèle | Demande (résumé en une phrase) | Réponse : gardée, modifiée ou rejetée | Vos modifications | Vérification faite (jeu d'essai, relecture) | Hash du commit |
 |---|---|---|---|---|---|---|---|
 | 0 | *(exemple)* 11h10 | Assistant X, modèle Y | Condition de chevauchement de deux périodes | Modifiée | `<=` remplacé par `<` après le tableau à la main | Tableau de l'énoncé : 4 cas sur 4 | `a1b2c3d` |
-| 1 | 12h00 | Gemini| Ajustement de ma logique SQL| gardee| relecture| Requete sql|68c0ff1|
-| 2 | | | | | | | |
-| 3 | | | | | | | |
+| 1 | 12h00 | Gemini| Ajustement de ma logique SQL| gardee| jeu d essai| Requete sql|68c0ff1|
+| 2 | 13h25| Gemini| Ajustement de ma logique Sql| gardee| jeu d'essai| Requete sql| e2201c4|
+| 3 | 13h52| Gemini| demande de fonction d'arrondissement en php| gardee| relecture| fonction en intdiv| 320bfff|
 
 ## Bilan personnel (trois à cinq lignes)
 

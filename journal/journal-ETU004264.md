@@ -21,6 +21,8 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 1 |18/12 11h44 |1|Mise en place de R1 |`f59856e`|Avec dateDuJour = 2026-12-18, validerR1('2027-02-30', '2027-03-04', '2026-12-18') doit renvoyer une erreur (le 30 février n'existe pas). | pas de remarque|
 | 2 | 18/12 11h55|1 |Mise en place de R2 | `3220846`|teste Vanille (4 places) avec 2 adultes et 5 enfants : validerR3(2, 5, 4) doit renvoyer une erreur (2 + 3 = 5 places pour 4) | pas de remarque|
 | 3 |12h10 |1 |Mise en place de R4 |`b9b0b2e` |Vanille, du 10 février au 13 mars 2027 (31 nuits), 2 adultes : validerR4(2, 31) doit renvoyer une erreur (plus de 30 nuits) | pas de remarque|
+4| 12h55| 1| Push final du niveau 1| `cf92752`|curl -s -X POST http://localhost:8000/devis -d "id_bungalow=1&arrivee=2027-01-13&depart=2027-01-15&adultes=2&enfants=0&jour=2026-12-18" | grep -iE "indisponible|refus|acceptable"
+| ca renvoie `Bungalow indisponible sur cette période.`
 
 ## Relectures croisées
 

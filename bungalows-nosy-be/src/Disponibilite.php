@@ -1,6 +1,6 @@
 <?php 
+namespace Bungalows;
 use PDO;
-
 final class Disponibilite{
     public function __construct(private PDO $db) {}
      

@@ -19,7 +19,7 @@ Copiez ce modèle sous le nom `journal-ia-ETU` suivi de **votre** numéro, par e
 | N° | Heure | Outil et modèle | Demande (résumé en une phrase) | Réponse : gardée, modifiée ou rejetée | Vos modifications | Vérification faite (jeu d'essai, relecture) | Hash du commit |
 |---|---|---|---|---|---|---|---|
 | 0 | *(exemple)* 11h10 | Assistant X, modèle Y | Condition de chevauchement de deux périodes | Modifiée | `<=` remplacé par `<` après le tableau à la main | Tableau de l'énoncé : 4 cas sur 4 | `a1b2c3d` |
-| 1 |11h44|Gemini |Condition a implementer pour la R1 |garde| | | `456c599`|
+| 1 |11h44|Gemini |Condition a implementer pour la R1 |garde| | Avec dateDuJour = 2026-12-18, validerR1('2027-02-30', '2027-03-04', '2026-12-18') doit renvoyer une erreur (le 30 février n'existe pas).| `456c599`|
 | 2 | | | | | | | |
 | 3 | | | | | | | |
 

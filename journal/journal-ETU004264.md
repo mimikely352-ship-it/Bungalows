@@ -24,6 +24,7 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 4| 12h55| 1| Push final du niveau 1| `cf92752`|curl -s -X POST http://localhost:8000/devis -d "id_bungalow=1&arrivee=2027-01-13&depart=2027-01-15&adultes=2&enfants=0&jour=2026-12-18" | grep -iE "indisponible|refus|acceptable"
 | ca renvoie `Bungalow indisponible sur cette période.`
 5|13h30|2|Mise en place du R5|`bee7712`| |
+6|13h40|2|Mise en place du R6|
 ## Relectures croisées
 
 À la fin de chaque niveau, relisez le code de votre binôme et notez ici une remarque.

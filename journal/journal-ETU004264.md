@@ -19,11 +19,11 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 |---|---|---|---|---|---|---|
 | 0 | *(exemple)* 18/12 10h50 | 1 | Contrôle de capacité (R3) | `a1b2c3d` | Vanille 2/5 : refus | Oubli de l'arrondi supérieur, corrigé |
 | 1 |18/12 11h44 |1|Mise en place de R1 |`f59856e`|Avec dateDuJour = 2026-12-18, validerR1('2027-02-30', '2027-03-04', '2026-12-18') doit renvoyer une erreur (le 30 février n'existe pas). | pas de remarque|
-| 2 | 18/12 11h55|1 |Mise en place de R2 | `3220846`|teste Vanille (4 places) avec 2 adultes et 5 enfants : validerR3(2, 5, 4) doit renvoyer une erreur (2 + 3 = 5 places pour 4) | pas de remarque|
+| 2 | 18/12 11h55|1 |Mise en place de R3 | `3220846`|teste Vanille (4 places) avec 2 adultes et 5 enfants : validerR3(2, 5, 4) doit renvoyer une erreur (2 + 3 = 5 places pour 4) | pas de remarque|
 | 3 |12h10 |1 |Mise en place de R4 |`b9b0b2e` |Vanille, du 10 février au 13 mars 2027 (31 nuits), 2 adultes : validerR4(2, 31) doit renvoyer une erreur (plus de 30 nuits) | pas de remarque|
 4| 12h55| 1| Push final du niveau 1| `cf92752`|curl -s -X POST http://localhost:8000/devis -d "id_bungalow=1&arrivee=2027-01-13&depart=2027-01-15&adultes=2&enfants=0&jour=2026-12-18" | grep -iE "indisponible|refus|acceptable"
 | ca renvoie `Bungalow indisponible sur cette période.`
-
+5|13h30|2|Mise en place du R5|
 ## Relectures croisées
 
 À la fin de chaque niveau, relisez le code de votre binôme et notez ici une remarque.
@@ -38,6 +38,6 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 
 | Niveau | Étiquette Git | Hash |
 |---|---|---|
-| 1 | `niveau-1` | |
+| 1 | `niveau-1` |adf8fd8 |
 | 2 | `niveau-2` | |
 | 3 | `niveau-3` | |

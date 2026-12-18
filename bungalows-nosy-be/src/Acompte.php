@@ -15,7 +15,7 @@ final class Acompte
             return $net;
         }
 
-        $diviseur = 100 * self::ARRONDI; // = 100 000
+        $diviseur = 100 * self::ARRONDI; 
         $acompte = intdiv($net * self::POURCENTAGE + $diviseur - 1, $diviseur) * self::ARRONDI;
 
         return min($acompte, $net);

@@ -11,7 +11,6 @@ use Bungalows\Disponibilite;
 use Bungalows\Reservation;
 use Bungalows\TarifNuits;
 use Bungalows\ValidateurDemande;
-use Bungalows\Reservation;
 
 Flight::set('flight.views.path', __DIR__ . '/../app/views');
 

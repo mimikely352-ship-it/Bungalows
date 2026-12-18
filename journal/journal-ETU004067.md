@@ -42,8 +42,8 @@ essai
 
 | Niveau | Étiquette Git | Hash |
 |---|---|---|
-| 1 | `niveau-1` | |
-| 2 | `niveau-2` | |
+| 1 | `niveau-1` | adf8fd8|
+| 2 | `niveau-2` | 8165566|
 | 3 | `niveau-3` | |
 
 

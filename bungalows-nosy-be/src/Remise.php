@@ -62,4 +62,24 @@ final class Remises
         }
         return 0;
     }
+
+    public static function choisirRemise(PDO $db, string $email, string $arrivee, string $depart, string $jour): array
+    {
+        $duree = self::getRemise($arrivee, $depart);
+        $fidelite = self::getRemiseFidelite($db, $email, $arrivee, $depart, $jour);
+
+        if ($duree === 0 && $fidelite === 0) {
+            return ['type' => 'aucune', 'pourcentage' => 0];
+        }
+        if ($duree >= $fidelite) {
+            return ['type' => 'longue durée', 'pourcentage' => $duree];
+        }
+        return ['type' => 'fidélité', 'pourcentage' => $fidelite];
+    }
+
+    public static function montantRemise(int $sousTotal, int $pourcentage): int
+    {
+        return intdiv($sousTotal * $pourcentage + 50, 100);
+    }
+
 }

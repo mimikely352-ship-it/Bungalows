@@ -86,3 +86,17 @@ verifier('courriel avec majuscules -> 8 %', Remises::getRemiseFidelite($db, ' FA
 
 echo $erreurs === 0 ? "\nTous les essais passent.\n" : "\n$erreurs essai(s) en erreur.\n";
 exit($erreurs === 0 ? 0 : 1);
+
+echo "\nR10 : choix de la remise\n";
+$r = Remises::choisirRemise($db, 'faly@exemple.mg', '2027-02-08', '2027-02-15', $jour);
+verifier('exemple C : type', $r['type'], 'longue durée');
+verifier('exemple C : pourcentage', $r['pourcentage'], 10);
+verifier('exemple C : montant', Remises::montantRemise(1332000, $r['pourcentage']), 133200);
+
+$r = Remises::choisirRemise($db, 'faly@exemple.mg', '2027-02-08', '2027-02-13', $jour);
+verifier('exemple D : type', $r['type'], 'fidélité');
+verifier('exemple D : montant', Remises::montantRemise(936000, $r['pourcentage']), 74880);
+
+$r = Remises::choisirRemise($db, 'faly@exemple.mg', '2027-07-13', '2027-07-18', $jour);
+verifier('exemple E : aucune remise', $r['type'], 'aucune');
+verifier('arrondi 100 050 x 5 %', Remises::montantRemise(100050, 5), 5003);

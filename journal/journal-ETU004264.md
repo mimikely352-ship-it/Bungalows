@@ -19,7 +19,7 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 |---|---|---|---|---|---|---|
 | 0 | *(exemple)* 18/12 10h50 | 1 | Contrôle de capacité (R3) | `a1b2c3d` | Vanille 2/5 : refus | Oubli de l'arrondi supérieur, corrigé |
 | 1 |18/12 11h44 |1|Mise en place de R1 |`f59856e`|Avec dateDuJour = 2026-12-18, validerR1('2027-02-30', '2027-03-04', '2026-12-18') doit renvoyer une erreur (le 30 février n'existe pas). | pas de remarque|
-| 2 | 18/12 11h55|1 |Mise en place de R2 | | | pas de remarque|
+| 2 | 18/12 11h55|1 |Mise en place de R2 | `3220846`|teste Vanille (4 places) avec 2 adultes et 5 enfants : validerR3(2, 5, 4) doit renvoyer une erreur (2 + 3 = 5 places pour 4) | pas de remarque|
 | 3 | | | | | | |
 
 ## Relectures croisées

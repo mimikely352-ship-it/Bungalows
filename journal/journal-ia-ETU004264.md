@@ -23,7 +23,7 @@ Copiez ce modèle sous le nom `journal-ia-ETU` suivi de **votre** numéro, par e
 | 2 |12h06 |Gemini |Exemple de jeu d'essais pour le R3 |garde| |teste Vanille (4 places) avec 2 adultes et 5 enfants : validerR3(2, 5, 4) doit renvoyer une erreur (2 + 3 = 5 places pour 4) | `3220846`|
 | 3 |12h10 |Gemini |Exemple de jeu d'essais pour le R4 |garde | |validerR4(2, 31) doit renvoyer une erreur (plus de 30 nuits)| `b9b0b2e`|
 4| 13h40| Gemini| stocker les tarifs et le weekends ou pas pour R6| garde| |jeux d'essais  |`0c618e3`
-5|15h15|Gemini|explication des questions concernant R13 et R14| garde||
+5|15h15|Gemini|explication des questions concernant R13 et R14| garde|`c3a09a9`|
 
 ## Bilan personnel (trois à cinq lignes)
 

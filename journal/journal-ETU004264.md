@@ -23,7 +23,7 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 3 |12h10 |1 |Mise en place de R4 |`b9b0b2e` |Vanille, du 10 février au 13 mars 2027 (31 nuits), 2 adultes : validerR4(2, 31) doit renvoyer une erreur (plus de 30 nuits) | pas de remarque|
 4| 12h55| 1| Push final du niveau 1| `cf92752`|curl -s -X POST http://localhost:8000/devis -d "id_bungalow=1&arrivee=2027-01-13&depart=2027-01-15&adultes=2&enfants=0&jour=2026-12-18" | grep -iE "indisponible|refus|acceptable"
 | ca renvoie `Bungalow indisponible sur cette période.`
-5|13h30|2|Mise en place du R5|
+5|13h30|2|Mise en place du R5|`bee7712`| |
 ## Relectures croisées
 
 À la fin de chaque niveau, relisez le code de votre binôme et notez ici une remarque.

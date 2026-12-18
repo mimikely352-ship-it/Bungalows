@@ -18,4 +18,14 @@ return [
         'haute_saison_nuits' => 3,
         'defaut_nuits' => 1,
     ],
+    'r13' => [
+        'paliers' => [
+            ['min_jours' => 14, 'normal_pct' => 0,   'haute_pct' => 0],
+            ['min_jours' => 7,  'normal_pct' => 30,  'haute_pct' => 70],
+            ['min_jours' => 4,  'normal_pct' => 70,  'haute_pct' => 70],
+            ['min_jours' => 0,  'normal_pct' => 100, 'haute_pct' => 100],
+        ],
+    ],
+
+    
 ];

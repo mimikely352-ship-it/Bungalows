@@ -104,4 +104,23 @@ final class TarifNuits
         }
         return [];
     }
+
+    public static function tauxAnnulationR13(string $arrivee, string $dateAnnulation): int
+    {
+        $joursAvant = Dates::ecartJours($dateAnnulation, $arrivee);
+        $hauteArrivee = self::coeffSaison($arrivee) === 150;
+
+        foreach (self::config()['r13']['paliers'] as $palier) {
+            $seuil = (int) $palier['min_jours'];
+            if ($hauteArrivee) {
+                $seuil *= 2;
+            }
+
+            if ($joursAvant >= $seuil) {
+                return (int) ($hauteArrivee ? $palier['haute_pct'] : $palier['normal_pct']);
+            }
+        }
+
+        return 100;
+    }
 }

@@ -29,4 +29,16 @@ final class ValidateurDemande
         }
         return checkdate((int) $m[2], (int) $m[3], (int) $m[1]);
     }
+
+    
+    public static function validerR3(int $adultes, int $enfants, int $capacite): array
+    {
+        $places = $adultes + intdiv($enfants + 1, 2);
+
+        if ($places > $capacite) {
+            return ["Capacité dépassée ($places places pour $capacite)."];
+        }
+
+        return [];
+    }
 }

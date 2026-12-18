@@ -8,6 +8,7 @@ use Bungalows\Base;
 use Bungalows\Dates;
 use Bungalows\Devis;
 use Bungalows\Disponibilite;
+use Bungalows\Reservation;
 use Bungalows\TarifNuits;
 use Bungalows\ValidateurDemande;
 
@@ -135,4 +136,26 @@ Flight::route('POST /devis', function () {
         'message' => ['type' => 'ok', 'texte' => 'Demande acceptable.'],
     ]);
 });
+Flight::route('POST /reserver', function () {
+    $saisie = demande();
+    $jour = jourDuFormulaire();
+
+    // Tous les contrôles, le devis et l'enregistrement sont dans Reservation::reserver (R15).
+    $res = Reservation::reserver(Base::ouvrir(), $saisie, $jour);
+
+    if (!$res['ok']) {
+        page([
+            'saisie' => $saisie,
+            'resultat' => ['erreurs' => $res['erreurs'], 'reservable' => false],
+            'message' => ['type' => 'erreur', 'texte' => 'Réservation refusée.'],
+        ]);
+        return;
+    }
+
+    page([
+        'message' => ['type' => 'ok', 'texte' => 'Réservation n° ' . $res['id'] . ' enregistrée. Acompte versé : '
+            . number_format($res['devis']['acompte'], 0, ',', ' ') . ' Ar.'],
+    ]);
+});
+
 Flight::start();

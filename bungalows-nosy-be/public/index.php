@@ -6,7 +6,9 @@ require __DIR__ . '/../vendor/autoload.php';
 
 use Bungalows\Base;
 use Bungalows\Dates;
+use Bungalows\Devis;
 use Bungalows\Disponibilite;
+use Bungalows\TarifNuits;
 use Bungalows\ValidateurDemande;
 
 
@@ -104,19 +106,32 @@ Flight::route('POST /devis', function () {
         return;
     }
 
+    // Séjour minimal (R7) et disponibilité (R2) : les deux refus peuvent s'afficher ensemble
+    $erreurs = TarifNuits::validerR7($saisie['arrivee'], $saisie['depart']);
     $dispo = new Disponibilite($db);
     if (!$dispo->__EstLibre($saisie['id_bungalow'], $saisie['arrivee'], $saisie['depart'])) {
+        $erreurs[] = 'Bungalow indisponible sur cette période.';
+    }
+    if ($erreurs !== []) {
         page([
             'saisie' => $saisie,
-            'resultat' => ['erreurs' => ['Bungalow indisponible sur cette période.'], 'reservable' => false],
+            'resultat' => ['erreurs' => $erreurs, 'reservable' => false],
             'message' => ['type' => 'erreur', 'texte' => 'Demande refusée.'],
         ]);
         return;
     }
 
+    // Devis complet (R5 à R12) : nuits, sous-total, remise, net, taxe, total, acompte, détail
+    $devis = Devis::calculer($db, $saisie, (int) $bungalow['prix_base'], $jour);
+
     page([
         'saisie' => $saisie,
-        'resultat' => ['erreurs' => [], 'reservable' => true],
+        'resultat' => [
+            'erreurs' => [],
+            'lignes' => Devis::lignes($devis),
+            'detail' => $devis['detail'],
+            'reservable' => true,
+        ],
         'message' => ['type' => 'ok', 'texte' => 'Demande acceptable.'],
     ]);
 });

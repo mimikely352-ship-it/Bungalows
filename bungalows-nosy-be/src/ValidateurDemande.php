@@ -30,7 +30,7 @@ final class ValidateurDemande
         return checkdate((int) $m[2], (int) $m[3], (int) $m[1]);
     }
 
-    
+
     public static function validerR3(int $adultes, int $enfants, int $capacite): array
     {
         $places = $adultes + intdiv($enfants + 1, 2);
@@ -40,5 +40,20 @@ final class ValidateurDemande
         }
 
         return [];
+    }
+
+    public static function validerR4(int $adultes, int $nbNuits): array
+    {
+        $erreurs = [];
+
+        if ($adultes < 1) {
+            $erreurs[] = 'Il faut au moins un adulte.';
+        }
+
+        if ($nbNuits > 30) {
+            $erreurs[] = 'Un séjour dure 30 nuits au plus.';
+        }
+
+        return $erreurs;
     }
 }

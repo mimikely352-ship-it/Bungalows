@@ -59,4 +59,49 @@ final class TarifNuits
         }
         return $detail;
     }
+
+
+    private static function dansPlages(string $mj, array $ranges): bool
+    {
+        foreach ($ranges as [$debut, $fin]) {
+            if ($mj >= $debut && $mj <= $fin) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public static function aHauteSaison(array $nuits): bool
+    {
+        foreach ($nuits as $nuit) {
+            if (self::coeffSaison($nuit) === 150) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public static function validerR7(string $arrivee, string $depart): array
+    {
+        $cfg = self::config()['sejour_min'];
+        $nuits = Dates::nuits($arrivee, $depart);
+        $nbNuits = count($nuits);
+        $min = (int) $cfg['defaut_nuits'];
+
+        foreach ($nuits as $nuit) {
+            $mj = substr($nuit, 5);
+            if (self::dansPlages($mj, $cfg['fetes_ranges'])) {
+                $min = (int) $cfg['fetes_nuits'];
+                break;
+            }
+            if (self::coeffSaison($nuit) === 150) {
+                $min = max($min, (int) $cfg['haute_saison_nuits']);
+            }
+        }
+
+        if ($nbNuits < $min) {
+            return ["Séjour minimal non respecté ($min nuits minimum pour cette période)."];
+        }
+        return [];
+    }
 }

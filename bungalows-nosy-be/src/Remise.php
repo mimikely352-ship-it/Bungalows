@@ -3,6 +3,8 @@ declare(strict_types=1);
 
 namespace Bungalows;
 
+use PDO;
+
 final class Remises
 {
     public static function calculNuits(string $arrivee, string $depart): int

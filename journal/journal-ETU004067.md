@@ -25,6 +25,8 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 5 | 18/12 13h52| 2| Ajout de fonction dans Remise.php(R10)| 320bfff| | |
 | 5 | 18/12 14h14| 2| Ajout de fonction dans Taxe.php(R11)| 082795b| | |
 | 5 | 18/12 14h25| 2| Ajout de fonction dans Acompte.php(R12)| ef3eec1| | |
+| 6| 18/12 15h25| 2| Ajout de fonction dans Reservarion.php, Concurrence.php(R15)| 3eb9b2c| | |
+
 
 
 essai

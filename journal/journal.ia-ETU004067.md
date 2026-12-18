@@ -22,6 +22,8 @@ Copiez ce modèle sous le nom `journal-ia-ETU` suivi de **votre** numéro, par e
 | 1 | 12h00 | Gemini| Ajustement de ma logique SQL| gardee| jeu d essai| Requete sql|68c0ff1|
 | 2 | 13h25| Gemini| Ajustement de ma logique Sql| gardee| jeu d'essai| Requete sql| e2201c4|
 | 3 | 13h52| Gemini| demande de fonction d'arrondissement en php| gardee| relecture| fonction en intdiv| 320bfff|
+| 5 | 15h27| Gemini| demande d un fichier de test pour R15| fichier Concurrence.php| |
+
 
 ## Bilan personnel (trois à cinq lignes)
 
@@ -32,4 +34,4 @@ Copiez ce modèle sous le nom `journal-ia-ETU` suivi de **votre** numéro, par e
 ## Déclaration
 
 - [x] Ce journal est complet : tous les usages de l'IA qui ont influencé mon travail y figurent.
-- [X] Je peux expliquer l'ensemble du code livré.
+- [] Je peux expliquer l'ensemble du code livré.

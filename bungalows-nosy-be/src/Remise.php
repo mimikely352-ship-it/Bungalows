@@ -40,7 +40,7 @@ final class Remises
     public static function contientHauteSaison(string $arrivee, string $depart): bool
     {
         foreach (Dates::nuits($arrivee, $depart) as $nuit) {
-            if (Tarif::estHauteSaison($nuit)) {
+            if (Tarif::aHauteSaison($nuit)) {
                 return true;
             }
         }

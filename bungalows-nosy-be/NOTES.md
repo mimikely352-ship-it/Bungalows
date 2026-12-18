@@ -24,6 +24,11 @@ Classes créées dans `src/` et rôle de chacune (une ligne par classe).
 
 - src/TarifNuits.php : coefficients de saison/week-end, calcul entier du prix par nuit, detail des nuits et validation du sejour minimal (R5, R6, R7).
 
+- `src/Remises.php` : nombre de nuits d'un séjour, remise de longue durée (R8), nombre de séjours terminés et remise de fidélité (R9), choix de la plus forte remise et montant arrondi en entiers (R10).
+- `src/Taxe.php` : taxe de séjour, 2 000 Ar par adulte et par nuit sur les 7 premières nuits (R11).
+- `src/Acompte.php` : acompte de 30 % du net arrondi au millier supérieur, ou net entier si l'arrivée est dans moins de 7 jours (R12).
+ 
+
 
 
 
@@ -33,6 +38,13 @@ Classes créées dans `src/` et rôle de chacune (une ligne par classe).
 |---|---|---|---|---|
 | 1 | | | | |
 
+| N° | Exigence | Cas limite | Décision prise | Comment vérifié |
+|---|---|---|---|---|
+| 1 | R2 | Arrivée le jour d'un départ (Ylang 16 → 18 janv. après Rasoa 14 → 16) | Accepté : comparaisons strictes `arrivee < :depart AND depart > :arrivee`, le jour du départ n'est pas une nuit | `essai.php`, section R2 : libre |
+| 2 | R2 | Fermeture de Vanille (1er mars inclus, 8 mars exclu) : 27 févr. → 1er mars et 8 → 10 mars | Acceptés ; 2 → 4 mars refusé. La fermeture suit les mêmes bornes qu'une réservation | `essai.php`, section R2 |
+| 3 | R2 | Réservation annulée, ou propre réservation d'un client qui modifie son séjour | Une réservation `ANNULEE` ne bloque pas ; le paramètre `idAIgnorer` exclut une réservation précise | `essai.php` (id 3 ignoré) ; essai avec statut `ANNULEE` |
+
+
 ## Table de décision de l'annulation
 
 | Jours avant l'arrivée | Hors haute saison | Haute saison |
@@ -41,8 +53,28 @@ Classes créées dans `src/` et rôle de chacune (une ligne par classe).
 
 ## Réponses aux questions
 
-1. 
-2. 
+**1. Quelle condition unique, avec deux comparaisons, couvre les quatre cas ?**
+ 
+Deux séjours se chevauchent si et seulement si `arrivée1 < départ2 ET départ1 > arrivée2` : chaque séjour commence avant que l'autre ne finisse. Les comparaisons sont strictes, donc un départ et une arrivée le même jour ne se chevauchent pas.
+ 
+| Période 1 | Période 2 | Chevauchement ? |
+|---|---|---|
+| 10 → 14 janvier | 14 → 16 janvier | non (14 < 14 est faux) |
+| 10 → 14 janvier | 13 → 15 janvier | oui (la nuit du 13) |
+| 10 → 20 janvier | 12 → 13 janvier | oui (la nuit du 12, incluse dans l'autre) |
+| 10 → 12 janvier | 10 → 12 janvier | oui (séjours identiques) |
+ 
+**2. Pourquoi la disponibilité doit-elle accepter une arrivée le jour d'un départ ?**
+ 
+Le jour du départ n'est pas une nuit : le client part le matin, le bungalow est libéré, nettoyé, et un autre client peut arriver l'après-midi. Exemple réel : un hôtel où le départ est à 11 h et l'arrivée à 14 h. Si on refusait cette arrivée, chaque bungalow resterait vide une nuit entre deux séjours : la gérante perdrait de l'argent sans raison.
+ 
+**3. Différence entre « non cumulable » (R10) et « non applicable » (R9).**
+ 
+« Non applicable » : la remise de fidélité n'existe pas pour ce séjour, parce qu'une nuit est de haute saison (exemple E : aucune remise). « Non cumulable » : le client a droit à deux remises (exemple C : 10 % de longue durée et 8 % de fidélité), mais on n'en garde qu'une, la plus forte. Dans C, les 8 % existent, ils sont seulement écartés ; dans E, ils n'existent pas.
+ 
+**4. Dans l'exemple F, pourquoi 28 000 Ar de taxe pour 14 nuits ?**
+ 
+La taxe ne compte que les 7 premières nuits : 2 adultes × 7 nuits × 2 000 Ar = 28 000 Ar. Les nuits 8 à 14 ne sont pas taxées.
 
 ## Bogue le plus instructif
 

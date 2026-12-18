@@ -109,14 +109,36 @@ final class TarifNuits
         int $net,
         int $verse,
         string $arrivee,
+        string $depart,
         string $dateAnnulation
     ): array {
-        $taux = self::tauxAnnulationR13($arrivee, $dateAnnulation);
+        $joursAvant = Dates::ecartJours($dateAnnulation, $arrivee);
+        $joursAvantDepart = Dates::ecartJours($dateAnnulation, $depart);
+
+        if ($joursAvantDepart <= 0) {
+            return ['ok' => false, 'erreur' => 'Annulation refusée : séjour déjà terminé.'];
+        }
+
+        $hauteArrivee = self::coeffSaison($arrivee) === 150;
+        $facteur = $hauteArrivee ? 2 : 1;
+
+        $taux = 100;
+        foreach (self::config()['r13']['paliers'] as $palier) {
+            $seuil = (int) $palier['min_jours'] * $facteur;
+            if ($joursAvant >= $seuil) {
+                $taux = (int) ($hauteArrivee ? $palier['haute_pct'] : $palier['normal_pct']);
+                break;
+            }
+        }
+
         $penalite = intdiv($net * $taux + 50, 100);
         $remboursement = max(0, $verse - $penalite);
         $resteDu = max(0, $penalite - $verse);
 
         return [
+            'ok' => true,
+            'jours_avant' => $joursAvant,
+            'haute_saison' => $hauteArrivee,
             'taux_pct' => $taux,
             'penalite' => $penalite,
             'remboursement' => $remboursement,

@@ -135,4 +135,90 @@ Flight::route('POST /devis', function () {
         'message' => ['type' => 'ok', 'texte' => 'Demande acceptable.'],
     ]);
 });
+
+
+Flight::route('POST /annuler/@id', function (string $id) {
+    $idInt = (int) $id;
+    $dateAnnulation = trim((string) (Flight::request()->data->date_annulation ?: Flight::request()->data->jour ?: date('Y-m-d')));
+
+    $db = Base::ouvrir();
+    $enTransaction = false;
+
+    try {
+        $db->exec('BEGIN IMMEDIATE');
+        $enTransaction = true;
+
+        $stmt = $db->prepare('SELECT * FROM reservation WHERE id = :id');
+        $stmt->execute([':id' => $idInt]);
+        $resa = $stmt->fetch(PDO::FETCH_ASSOC);
+
+        if (!$resa) {
+            $db->exec('ROLLBACK');
+            page(['message' => ['type' => 'erreur', 'texte' => 'Réservation introuvable.']]);
+            return;
+        }
+
+        if (($resa['statut'] ?? '') === 'annulee') {
+            $db->exec('ROLLBACK');
+            page(['message' => ['type' => 'erreur', 'texte' => 'Réservation déjà annulée.']]);
+            return;
+        }
+
+        $calcul = TarifNuits::calculerAnnulation(
+            (int) ($resa['montant_net'] ?? $resa['net'] ?? 0),
+            (int) ($resa['montant_verse'] ?? $resa['verse'] ?? 0),
+            (string) ($resa['arrivee'] ?? $resa['date_arrivee']),
+            (string) ($resa['depart'] ?? $resa['date_depart']),
+            $dateAnnulation
+        );
+
+        if (!($calcul['ok'] ?? false)) {
+            $db->exec('ROLLBACK');
+            page(['message' => ['type' => 'erreur', 'texte' => $calcul['erreur'] ?? 'Annulation refusée.']]);
+            return;
+        }
+
+        $update = $db->prepare(
+            'UPDATE reservation
+             SET statut = :statut,
+                 date_annulation = :date_annulation,
+                 penalite = :penalite,
+                 remboursement = :remboursement,
+                 reste_du = :reste_du
+             WHERE id = :id'
+        );
+        $update->execute([
+            ':statut' => 'annulee',
+            ':date_annulation' => $dateAnnulation,
+            ':penalite' => $calcul['penalite'],
+            ':remboursement' => $calcul['remboursement'],
+            ':reste_du' => $calcul['reste_du'],
+            ':id' => $idInt,
+        ]);
+
+        $db->exec('COMMIT');
+        $enTransaction = false;
+
+        page([
+            'message' => [
+                'type' => 'ok',
+                'texte' => sprintf(
+                    'Réservation #%d annulée (pénalité %d, remboursement %d, reste dû %d).',
+                    $idInt,
+                    $calcul['penalite'],
+                    $calcul['remboursement'],
+                    $calcul['reste_du']
+                ),
+            ],
+        ]);
+    } catch (\Throwable $e) {
+        if ($enTransaction) {
+            try {
+                $db->exec('ROLLBACK');
+            } catch (\Throwable $ignored) {
+            }
+        }
+        page(['message' => ['type' => 'erreur', 'texte' => 'Erreur lors de l\'annulation.']]);
+    }
+});
 Flight::start();
